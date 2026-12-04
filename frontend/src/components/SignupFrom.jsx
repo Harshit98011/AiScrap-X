@@ -1,66 +1,4 @@
-// import React from "react";
-// import { Link } from "react-router-dom";
 
-
-// function SignupForm() {
-//   return (
-
-// <div className="auth-card">
-
-//   <h1 style={{fontSize:"40px", fontWeight:"700", textAlign:"center"}}>
-//           <span style={{color:"#2D6A4F"}}>Kabadi</span>
-//           <span style={{color:"#E9A010"}}>Wala</span>
-//         </h1>
-//         <p style={{textAlign:"center", marginBottom:"20px",fontWeight:"bold"}}>Recycle Today, Better Tomorrow</p>
-       
-
-// <h2 style={{color: "green"}}>Create Account</h2>
-// <p>Join <span style={{color:"#0a703f", fontWeight:"bold"}}>KabadiWala</span> and start earning <br/>by recycle scrap</p>
-
-// <input
-// type="text"
-// placeholder="Full Name"
-// />
-
-// <input
-// type="email"
-// placeholder="Email"
-// />
-
-// <input
-// type="tel"
-// placeholder="Phone"
-// />
-
-// <input
-// type="password"
-// placeholder="Password"
-// />
-
-// <input
-// type="password"
-// placeholder="Confirm Password"
-// />
-
-
-// <button className="login-btn">  
-//   Sign Up
-// </button>
-
-// <p>
-
-// Already have account?
-
-// <Link to="/login" style={{textDecoration:"none", color:"#0a703f"}}>  Login  </Link>
-
-// </p>
-
-// </div>
-
-//   );
-// }
-
-// export default SignupForm;
 
 
 import React, { useState } from "react";
@@ -96,15 +34,24 @@ function SignupForm() {
 
     try {
 
+      // const res = await axios.post(
+      //   "http://localhost:5000/api/auth/signup",
+      //   {
+      //     name: formData.name,
+      //     email: formData.email,
+      //     phone: formData.phone,
+      //     password: formData.password
+      //   }
+      // );
       const res = await axios.post(
-        "http://localhost:5000/api/auth/signup",
-        {
-          name: formData.name,
-          email: formData.email,
-          phone: formData.phone,
-          password: formData.password
-        }
-      );
+  `${process.env.REACT_APP_API_URL}/api/auth/signup`,
+  {
+    name: formData.name,
+    email: formData.email,
+    phone: formData.phone,
+    password: formData.password
+  }
+);
 
       alert(res.data.message);
 
