@@ -1,0 +1,159 @@
+.bgImage img{
+    height: 50vh;
+    width: 50vw;
+}
+
+.heading h1{
+    color: rgb(5, 114, 5);
+    font-weight: 500;
+}
+
+.heading p{
+    font-weight: 500;
+    font-size: 1.3rem;
+}
+
+
+.image-container {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  margin: auto;
+}
+
+.bg-image {
+  width: 100%;
+   height: auto;
+  display: block;
+}
+
+.overlay-image {
+  position: absolute;
+  width: 220px;
+
+  /* Position */
+  bottom: 40px;
+  right: 40px;
+
+  /* Better appearance */
+  z-index: 2;
+  transition: all 0.3s ease;
+}
+
+.overlay-image:hover {
+  transform: scale(1.05);
+}
+
+
+/* navbar */
+.logo-img {
+    height: 70px;
+    width: auto;
+    object-fit: contain;
+}
+
+.navbar-brand {
+    padding: 0;
+}
+
+.navbar {
+    min-height: 90px;
+}
+
+.nav-link {
+    font-size: 17px;
+    font-weight: 500;
+    color: #2D6A4F !important;
+}
+
+.nav-link:hover {
+    color: #E9A010 !important;
+}
+
+.btn-success {
+    background: #2D6A4F;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 22px;
+}
+
+.btn-success:hover {
+    background: #24573f;
+}
+
+
+
+/* howitwork */
+
+.work-card{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    padding:20px;
+    border:1px solid #e5e5e5;
+    border-radius:18px;
+    background:#fff;
+    height:100%;
+    box-shadow:0 4px 10px rgba(0,0,0,.05);
+    transition:.3s;
+}
+
+.work-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 10px 20px rgba(0,0,0,.12);
+}
+
+.icon{
+    width:65px;
+    height:65px;
+    border-radius:50%;
+    background:#edf8ee;
+    color:#2D6A4F;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.work-card h5{
+    margin-bottom:5px;
+    font-weight:600;
+}
+
+.work-card p{
+    margin:0;
+    color:#777;
+    font-size:14px;
+}
+
+
+#fotter-Underline a{
+text-decoration: none;
+color: black;
+}
+
+/* .category-banner{
+    background: linear-gradient(to right,#f8fff7,#eef9ef);
+    padding:60px 0;
+    overflow:hidden;
+} */
+
+.category-banner h1{
+    font-size:55px;
+    font-weight:700;
+    color:#1d1d1d;
+}
+
+.category-banner p{
+    font-size:20px;
+    color:#666;
+    margin-top:15px;
+}
+
+.banner-img{
+    width:100%;
+    max-width:420px;
+    height:auto;
+}
+
+
+
