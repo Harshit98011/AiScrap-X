@@ -1,12 +1,9 @@
 
-
-
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 
 function SignupForm() {
-
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
@@ -14,13 +11,13 @@ function SignupForm() {
     email: "",
     phone: "",
     password: "",
-    confirmPassword: ""
+    confirmPassword: "",
   });
 
   const handleChange = (e) => {
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     });
   };
 
@@ -33,54 +30,53 @@ function SignupForm() {
     }
 
     try {
-
-      // const res = await axios.post(
-      //   "http://localhost:5000/api/auth/signup",
-      //   {
-      //     name: formData.name,
-      //     email: formData.email,
-      //     phone: formData.phone,
-      //     password: formData.password
-      //   }
-      // );
       const res = await axios.post(
-  `${process.env.REACT_APP_API_URL}/api/auth/signup`,
-  {
-    name: formData.name,
-    email: formData.email,
-    phone: formData.phone,
-    password: formData.password
-  }
-);
+        `${process.env.REACT_APP_API_URL}/api/auth/signup`,
+        {
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          password: formData.password,
+        }
+      );
 
-      alert(res.data.message);
+      alert(res.data.message || "Signup Successful!");
 
       navigate("/login");
-
     } catch (err) {
+      console.error("Signup Error:", err);
 
-      alert(err.response?.data?.message || "Signup Failed");
-
+      alert(
+        err.response?.data?.message ||
+        "Signup Failed. Please try again."
+      );
     }
   };
 
   return (
-
     <form className="auth-card" onSubmit={handleSubmit}>
-
       <h1 style={{ fontSize: "40px", fontWeight: "700", textAlign: "center" }}>
         <span style={{ color: "#2D6A4F" }}>Kabadi</span>
         <span style={{ color: "#E9A010" }}>Wala</span>
       </h1>
 
-      <p style={{ textAlign: "center", marginBottom: "20px", fontWeight: "bold" }}>
+      <p
+        style={{
+          textAlign: "center",
+          marginBottom: "20px",
+          fontWeight: "bold",
+        }}
+      >
         Recycle Today, Better Tomorrow
       </p>
 
       <h2 style={{ color: "green" }}>Create Account</h2>
 
       <p>
-        Join <span style={{ color: "#0a703f", fontWeight: "bold" }}>KabadiWala</span>
+        Join{" "}
+        <span style={{ color: "#0a703f", fontWeight: "bold" }}>
+          KabadiWala
+        </span>
         <br />
         Start earning by recycling scrap
       </p>
@@ -143,7 +139,6 @@ function SignupForm() {
           {" "}Login
         </Link>
       </p>
-
     </form>
   );
 }
