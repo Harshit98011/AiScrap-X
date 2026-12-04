@@ -23,27 +23,27 @@ export default function LoginForm() {
     e.preventDefault();
 
     try {
-      // const res = await axios.post(
-      //   "http://localhost:5000/api/auth/login",
-      //   formData
-      // );
       const res = await axios.post(
-  `${process.env.REACT_APP_API_URL}/api/auth/login`,
-  formData
-);
+        `${process.env.REACT_APP_API_URL}/api/auth/login`,
+        formData
+      );
 
       // Save JWT Token
       localStorage.setItem("token", res.data.token);
 
-      // Save User Details (optional)
+      // Save User Details
       localStorage.setItem("user", JSON.stringify(res.data.user));
 
-      alert(res.data.message);
+      alert(res.data.message || "Login Successful!");
 
       navigate("/");
-
     } catch (err) {
-      alert(err.response?.data?.message || "Login Failed");
+      console.error("Login Error:", err);
+
+      alert(
+        err.response?.data?.message ||
+        "Login Failed. Please check your details or try again."
+      );
     }
   };
 
@@ -111,8 +111,7 @@ export default function LoginForm() {
           to="/signup"
           style={{ textDecoration: "none", color: "#0a703f" }}
         >
-          {" "}
-          Sign Up
+          {" "}Sign Up
         </Link>
       </p>
     </form>
